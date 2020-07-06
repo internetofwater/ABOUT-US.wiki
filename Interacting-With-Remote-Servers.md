@@ -46,5 +46,7 @@ $ sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-
 7. to run the flask app on the correct ip:
 $ flask run --host=67.159.92.20
 
+8. once page is running on 67.159.92.20:3000:
+Ctrl+a then press d to detach the screen and go back to the server
 
 ***
