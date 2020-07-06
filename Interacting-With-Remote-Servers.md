@@ -19,6 +19,32 @@ Useful commands to tell you what the heck is going on when you don't have a scre
 `netstat -anlp` will print out all the open sockets on the computer - use `netstat -anlp | grep 5000` to see if anything is listening on the 5000 port (to test if flask is running, for example)
 
 
+***
+
+Updating Code on the server side webpage:
+
+1. To start up the server:
+$ ssh rapiduser@rapid-1304.vm.duke.edu -i Documents/Data+/about_us_pkey
+
+2. To activate the environment:
+$ source activate water_env
+
+3. To navigate to the right folder
+$ cd ABOUT-US/website
+
+4. $ screen -ls to see all the current screens, $ screen -r [put screen id here] to enter a specific screen
+
+5. To set the page as the flask app:
+$ export FLASK_APP=utilitypage.py
+
+5. to set the specific port where the webpage will exist:
+$ export FLASK_RUN_PORT=3000 
+   
+6. to shift the usual part 80 which is for website deployment usually to port 3000 instead which is where our page is:
+$ sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 3000
+
+7. to run the flask app on the correct ip:
+$ flask run --host=67.159.92.20
 
 
-
+***
