@@ -34,19 +34,22 @@ $ cd ABOUT-US/website
 
 4. $ screen -ls to see all the current screens, $ screen -r [put screen id here] to enter a specific screen
 
-5. To set the page as the flask app:
+5. Getting the newest code:
+$ git pull
+
+6. To set the page as the flask app:
 $ export FLASK_APP=utilitypage.py
 
-5. to set the specific port where the webpage will exist:
+7. to set the specific port where the webpage will exist:
 $ export FLASK_RUN_PORT=3000 
    
-6. to shift the usual part 80 which is for website deployment usually to port 3000 instead which is where our page is:
+8. to shift the usual part 80 which is for website deployment usually to port 3000 instead which is where our page is:
 $ sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 3000
 
-7. to run the flask app on the correct ip:
+9. to run the flask app on the correct ip:
 $ flask run --host=67.159.92.20
 
-8. once page is running on 67.159.92.20:3000:
+10. once page is running on 67.159.92.20:3000:
 Ctrl+a then press d to detach the screen and go back to the server
 
 ***
